@@ -23,26 +23,57 @@ jobs:
       ARM_USE_OIDC: true
 
     steps:
+      # Step 1: Checkout Repository
       - name: Checkout Repository
+        run: echo "STEP 1: Downloading source code from GitHub repository..."
         uses: actions/checkout@v4
 
+      # Step 2: Install Terraform
       - name: Install Terraform
         uses: hashicorp/setup-terraform@v3
         with:
           terraform_version: 1.13.3
 
+      - name: Verify Terraform Installation
+        run: |
+          echo "STEP 2: Terraform installation completed."
+          echo "Checking Terraform version..."
+          terraform version
+
+      # Step 3: Terraform Format
       - name: Terraform Format Check
-        run: terraform fmt -check -recursive
+        run: |
+          echo "STEP 3: Checking Terraform code formatting..."
+          terraform fmt -check -recursive
+          echo "SUCCESS: Terraform formatting check completed."
 
+      # Step 4: Terraform Initialize
       - name: Terraform Initialize
-        run: terraform init -input=false
+        run: |
+          echo "STEP 4: Initializing Terraform..."
+          echo "Downloading required Azure provider plugins..."
+          terraform init -input=false
+          echo "SUCCESS: Terraform initialization completed."
 
+      # Step 5: Terraform Validate
       - name: Terraform Validate
-        run: terraform validate
+        run: |
+          echo "STEP 5: Validating Terraform configuration..."
+          terraform validate
+          echo "SUCCESS: Terraform validation completed."
 
+      # Step 6: Terraform Plan
       - name: Terraform Plan
-        run: terraform plan -input=false -no-color
-        
-      - name: Terraform Apply
-        run: terraform apply -input=false -auto-approve -no-color
+        run: |
+          echo "STEP 6: Generating Terraform execution plan..."
+          echo "Checking what Azure resources will be created, updated, or deleted..."
+          terraform plan -input=false -no-color
+          echo "SUCCESS: Terraform plan completed."
 
+      # Step 7: Terraform Apply
+      - name: Terraform Apply
+        run: |
+          echo "STEP 7: Applying Terraform configuration to Azure..."
+          echo "Creating or updating Azure infrastructure..."
+          terraform apply -input=false -auto-approve -no-color
+          echo "SUCCESS: Azure infrastructure deployment completed."
