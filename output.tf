@@ -1,14 +1,21 @@
+
 output "resource_group_name" {
-  description = "Name of the created resource group."
-  value       = azurerm_resource_group.practice.name
+  value = azurerm_resource_group.rg.name
 }
 
-output "storage_account_name" {
-  description = "Globally unique name of the created storage account."
-  value       = azurerm_storage_account.practice.name
+output "vm_name" {
+  value = azurerm_linux_virtual_machine.vm.name
 }
 
-output "storage_account_id" {
-  description = "Resource ID of the created storage account."
-  value       = azurerm_storage_account.practice.id
+output "vm_public_ip" {
+  value = azurerm_public_ip.public_ip.ip_address
+}
+
+output "vm_private_ip" {
+  value = azurerm_network_interface.nic.private_ip_address
+}
+
+output "vm_username" {
+  value     = var.admin_username
+  sensitive = true
 }

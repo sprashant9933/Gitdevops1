@@ -1,17 +1,41 @@
+
 variable "resource_group_name" {
-  description = "Name of the resource group to create."
+  description = "Azure Resource Group name"
   type        = string
-  default     = "prashant-resource-github"
+  default     = "rg-github-vm"
 }
 
 variable "location" {
-  description = "Azure region for the resources."
+  description = "Azure region"
   type        = string
-  default     = "Central India"
+  default     = "East Asia"
 }
 
-variable "storage_account_name" {
-  description = "Lowercase letters/numbers only; storage account names must be globally unique."
+variable "vm_name" {
+  description = "Virtual Machine name"
   type        = string
-  default     = "prashantstoragegithub"
+  default     = "github-terraform-vm"
+}
+
+variable "vm_size" {
+  description = "Azure VM size"
+  type        = string
+  default     = "Standard_B2ats_v2"
+}
+
+variable "admin_username" {
+  description = "Linux VM admin username"
+  type        = string
+  sensitive   = true
+}
+
+variable "admin_password" {
+  description = "Linux VM admin password"
+  type        = string
+  sensitive   = true
+}
+
+variable "admin_ssh_cidr" {
+  description = "Public IP CIDR allowed to SSH"
+  type        = string
 }
