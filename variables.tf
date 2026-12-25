@@ -2,7 +2,7 @@
 variable "resource_group_name" {
   description = "Azure Resource Group name"
   type        = string
-  default     = "rg-github-vm"
+  default     = "prashant-github-vm"
 }
 
 variable "location" {
@@ -14,7 +14,7 @@ variable "location" {
 variable "vm_name" {
   description = "Virtual Machine name"
   type        = string
-  default     = "github-terraform-vm"
+  default     = "prashant-terraform-vm"
 }
 
 variable "vm_size" {
