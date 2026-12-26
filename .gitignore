@@ -1,26 +1,9 @@
-# Terraform files
+# Terraform
 .terraform/
 *.tfstate
 *.tfstate.*
-terraform.tfvars
 *.tfvars
 *.tfvars.json
 
-# Terraform crash logs
-crash.log
-crash.*.log
-
-# Sensitive files
-*.pem
-*.key
-
-# Temporary files
+# Other
 *.tmp
-*.bak
-
-# VS Code
-.vscode/
-
-# Windows
-Thumbs.db
-Desktop.ini
